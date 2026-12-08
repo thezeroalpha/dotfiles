@@ -1234,8 +1234,7 @@ Minor mode for Emacs that displays the key bindings following your currently ent
     (which-key-mode))
 #+end_src
 
-** vertico
-Vertico: vertical completion UI
+** vertico: vertical completion UI
 
 #+begin_src emacs-lisp
   (use-package vertico
@@ -1243,6 +1242,8 @@ Vertico: vertical completion UI
     (vertico-mode)
     (vertico-multiform-mode))
 #+end_src
+
+Posframe, to allow showing vertico in the middle of the screen
 
 #+begin_src emacs-lisp
   (use-package vertico-posframe
@@ -1260,7 +1261,7 @@ Vertico: vertical completion UI
        (t posframe)))
     )
 #+end_src
-** orderless
+** orderless: completion style to match patterns in any word order
 Orderless: an additional completion style to match pattern in any order
 
 #+begin_src emacs-lisp
@@ -1272,7 +1273,7 @@ Orderless: an additional completion style to match pattern in any order
     (completion-pcm-leading-wildcard t)) ;; Emacs 31: partial-completion behaves like substring
 #+end_src
 
-** marginalia
+** marginalia: annotations for items in a completion list
 Marginalia: annotate items in completion list
 
 #+begin_src emacs-lisp
@@ -1292,8 +1293,7 @@ Marginalia: annotate items in completion list
     (marginalia-mode))
 #+end_src
 
-** consult
-Consult: enhances basic emacs commands via completing-read
+** consult: enhance completing-read
 #+begin_src emacs-lisp
   ;; Example configuration for Consult
   (use-package consult
@@ -1401,9 +1401,7 @@ Consult: enhances basic emacs commands via completing-read
   )
 #+end_src
 
-** embark
-Embark: perform actions on things
-
+** embark: perform actions on things
 #+begin_src emacs-lisp
   (use-package embark
     :bind (("C-." . embark-act)
@@ -1415,6 +1413,36 @@ Embark: perform actions on things
   ;; The `embark-consult' package is glue code to tie together `embark'
   ;; and `consult'.
   (use-package embark-consult)
+#+end_src
+
+** corfu: UI for completion in region
+#+begin_src emacs-lisp
+  (use-package corfu
+    :init
+    ;; Recommended: Enable Corfu globally.  Recommended since many modes provide
+    ;; Capfs and Dabbrev can be used globally (M-/).  See also the customization
+    ;; variable `global-corfu-modes' to exclude certain modes.
+    (global-corfu-mode))
+
+  ;; A few more useful configurations...
+  (use-package emacs
+    :ensure nil
+    :custom
+    ;; TAB cycle if there are only few candidates
+    ;; (completion-cycle-threshold 3)
+
+    ;; Enable indentation+completion using the TAB key.
+    ;; `completion-at-point' is often bound to M-TAB.
+    (tab-always-indent 'complete)
+
+    ;; Emacs 30 and newer: Disable Ispell completion function.
+    ;; Try `cape-dict' as an alternative.
+    (text-mode-ispell-word-completion nil)
+
+    ;; Hide commands in M-x which do not apply to the current mode.  Corfu
+    ;; commands are hidden, since they are not used via M-x. This setting is
+    ;; useful beyond Corfu.
+    (read-extended-command-predicate #'command-completion-default-include-p))
 #+end_src
 
 ** wgrep: writable grep
@@ -3637,35 +3665,6 @@ Also, counsel doesn't provide some keybindings that I can get from helpful.
               (lambda ()
                 (setq-local outline-regexp (rx (* blank)))
                 (outline-minor-mode))))
-#+end_src
-** corfu
-#+begin_src emacs-lisp
-  (use-package corfu
-    :init
-    ;; Recommended: Enable Corfu globally.  Recommended since many modes provide
-    ;; Capfs and Dabbrev can be used globally (M-/).  See also the customization
-    ;; variable `global-corfu-modes' to exclude certain modes.
-    (global-corfu-mode))
-
-  ;; A few more useful configurations...
-  (use-package emacs
-    :ensure nil
-    :custom
-    ;; TAB cycle if there are only few candidates
-    ;; (completion-cycle-threshold 3)
-
-    ;; Enable indentation+completion using the TAB key.
-    ;; `completion-at-point' is often bound to M-TAB.
-    (tab-always-indent 'complete)
-
-    ;; Emacs 30 and newer: Disable Ispell completion function.
-    ;; Try `cape-dict' as an alternative.
-    (text-mode-ispell-word-completion nil)
-
-    ;; Hide commands in M-x which do not apply to the current mode.  Corfu
-    ;; commands are hidden, since they are not used via M-x. This setting is
-    ;; useful beyond Corfu.
-    (read-extended-command-predicate #'command-completion-default-include-p))
 #+end_src
 ** calc
 #+begin_src emacs-lisp
